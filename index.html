@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taking Turns 輪流 Documentation Website</title>
+<meta name="description" content="Documentation website for Taking Turns 輪流, a shared family experience in which time turns in a spiral, and every generation takes its turn. DES 112: UX/UI, UC Davis, Fall 2026.">
+<meta property="og:title" content="Taking Turns 輪流 Documentation Website">
+<meta property="og:description" content="A shared family experience in which time turns in a spiral, and every generation takes its turn.">
+<meta property="og:image" content="assets/icon-final-spiral-column.jpg">
+<meta name="theme-color" content="#9E2B25">
+<link rel="icon" href="assets/icon-final-spiral-column.jpg">
+<link rel="apple-touch-icon" href="assets/icon-final-spiral-column.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Coustard:wght@400;900&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Noto+Serif+TC:wght@500;700;900&amp;family=Archivo+Narrow:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#FBFAF5}
+html{scroll-behavior:smooth}
+a{color:#9E2B25}a:hover{color:#1E6A44}
+.pulp{background-color:#FBFAF5;background-image:url(assets/texture-paper.png);background-size:512px 512px}
+.riso{-webkit-mask-image:url(assets/texture-riso-mask.png);mask-image:url(assets/texture-riso-mask.png);-webkit-mask-size:256px 256px;mask-size:256px 256px}
+.speck{background-image:url(assets/texture-speck.png);background-size:256px 256px}
+.mis{position:relative;display:inline-block}
+.mis::after{content:attr(data-t);position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none;white-space:nowrap;color:#1E6A44;transform:translate(-5px,4px);opacity:.7}
+a:focus-visible,button:focus-visible{outline:3px solid #1E6A44;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+img,video{max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+section{scroll-margin-top:72px}
+@media (max-width: 900px){
+  header#top p{font-size:clamp(20px,4.6vw,30px)!important}
+  #question > p{font-size:clamp(28px,6.5vw,46px)!important}
+}
+@media (max-width: 700px){
+  body{font-size:16px}
+  nav > div{padding:8px 16px!important;gap:4px 12px!important}
+  nav > div > div{flex-wrap:nowrap!important;overflow-x:auto;width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav > div > div::-webkit-scrollbar{display:none}
+  nav > div > div a{white-space:nowrap}
+  header#top,main{padding-left:16px!important;padding-right:16px!important}
+  header#top{padding-top:24px!important}
+  footer > div{padding-left:16px!important;padding-right:16px!important}
+  main{gap:72px!important}
+  span.mis{font-size:40px!important}
+  h2[id^="h-"]{font-size:32px!important}
+  section span[lang="zh-Hant"]{font-size:26px!important}
+  h3{font-size:22px!important}
+  .riso[style*="padding: 32px"]{padding:22px!important}
+  blockquote{font-size:16px!important;padding:14px 16px!important}
+  section{scroll-margin-top:110px}
+  header#top div[style*="max-width: 400px"]{max-width:280px!important}
+}
+</style>
+</head>
+<body>
+<div class="pulp" style="min-height: 100vh; font-family: 'Nunito', 'Noto Serif TC', sans-serif; color: #33261D; font-size: 17px; line-height: 1.55">
+
+<!-- NAV -->
+<nav aria-label="Sections" style="position: sticky; top: 0; z-index: 50; background: #FBFAF5; border-bottom: 1.5px solid #9E2B25">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #9E2B25">
+<img src="assets/icon-final-spiral-column.jpg" alt="" style="width: 34px; height: 34px; border-radius: 8px; display: block">
+<span style="font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 20px; letter-spacing: 0.18em">輪流</span>
+<span style="font-family: 'Coustard', serif; font-size: 13px; letter-spacing: 0.14em">TAKING TURNS</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 4px; font-family: 'Coustard', serif; font-size: 14px">
+<a href="#question" style="padding: 10px 8px; text-decoration: none; color: #33261D">01 Question</a>
+<a href="#research" style="padding: 10px 8px; text-decoration: none; color: #33261D">02 Research</a>
+<a href="#ideas" style="padding: 10px 8px; text-decoration: none; color: #33261D">03 Ideas</a>
+<a href="#process" style="padding: 10px 8px; text-decoration: none; color: #33261D">04 Process</a>
+<a href="#app" style="padding: 10px 8px; text-decoration: none; color: #33261D">05 The app</a>
+<a href="#reflection" style="padding: 10px 8px; text-decoration: none; color: #33261D">06 Reflection</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<header id="top" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 24px">
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div class="riso" style="position: relative; overflow: hidden; background: #9E2B25; color: #FBFAF5; margin: 4px 0">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(#FBFAF5 1.7px, transparent 2.1px); background-size: 8px 8px; opacity: 0.28; -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 50%, black 100%); mask-image: linear-gradient(to right, transparent 0%, transparent 50%, black 100%)"></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 10px 22px; font-family: 'Coustard', serif; font-size: 14px; letter-spacing: 0.08em">
+<span>DES 112: UX/UI · FINAL PROJECT</span>
+<span>CHLOE HUANG · PROF. OMAR MOHAMMAD · UC DAVIS · FALL 2026</span>
+</div>
+</div>
+<div style="border-top: 1px solid #9E2B25; border-bottom: 3px solid #9E2B25; height: 3px"></div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding: 48px 0 24px">
+<div style="flex: 1 1 520px; max-width: 680px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<img src="assets/wordmark-turning-i-riso.svg" alt="Taking Turns 輪流 wordmark, the dot of the i drawn as a small spiral" style="display: block; width: 100%; max-width: 680px; height: auto">
+<p style="margin: 0; max-width: 34ch; font-family: 'Coustard', serif; font-size: 30px; line-height: 1.3; color: #33261D">A shared family experience in which time turns in a spiral, and every generation takes its turn.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://des112-f26.github.io/taking-turns/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: #9E2B25; color: #FBFAF5; text-decoration: none; font-family: 'Coustard', serif; font-size: 18px; border: 2px solid #9E2B25">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>Open the live demo</a>
+<a href="https://github.com/des112-f26/taking-turns" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: transparent; color: #9E2B25; text-decoration: none; font-family: 'Coustard', serif; font-size: 18px; border: 2px solid #9E2B25">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>View on GitHub</a>
+</div>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 400px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center"><div aria-hidden="true" class="riso" style="position: absolute; inset: 0; background-image: radial-gradient(#9CC3A8 2.4px, transparent 2.8px); background-size: 11px 11px; -webkit-mask-image: radial-gradient(circle, black 0%, black 45%, transparent 72%); mask-image: radial-gradient(circle, black 0%, black 45%, transparent 72%)"></div><img src="assets/icon-final-spiral-column.jpg" alt="Taking Turns app icon: a red seal with a beaded spiral and 輪流 in a side column" style="position: relative; display: block; width: 76%; aspect-ratio: 1 / 1; border-radius: 22%"></div>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: flex; flex-direction: column; gap: 96px">
+
+<!-- 01 QUESTION -->
+<section id="question" aria-labelledby="h-question" style="display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="01" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">01</span>
+<h2 id="h-question" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">The question</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">問題</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+<p style="margin: 0; max-width: 24ch; font-family: 'Coustard', serif; font-size: 46px; line-height: 1.15; color: #9E2B25">How do people and cultures understand and engage with time?</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #1E6A44">MY ANGLE</span>
+<p style="margin: 0; font-size: 19px">Time doesn’t move at one speed in a family. Younger people live in days and feel time is endless, while elders count in years and feel it rushing by. Taking Turns puts them on one spiral, where each generation’s loops turn at their own pace but still move forward together.</p>
+</div>
+<div style="background: #DCEBDD; border: 2px solid #1E6A44; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #1E6A44">DESIGNED FOR</span>
+<p style="margin: 0; font-family: 'Coustard', serif; font-size: 22px; line-height: 1.3">Chinese American families, from grandparents to kids, sharing one sense of time.</p>
+<p style="margin: 0; font-size: 16px">Elders hold the sayings, traditions and milestones. Younger members live week to week. Taking Turns gives both a place on the same spiral, and it’s for anyone else who wants to experience time as something that circles back instead of a straight line.</p>
+</div>
+</div>
+</section>
+
+<!-- 02 RESEARCH -->
+<section id="research" aria-labelledby="h-research" style="display: flex; flex-direction: column; gap: 48px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="02" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">02</span>
+<h2 id="h-research" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">Research</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">研究</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 28px">Five user interviews</h3>
+<div style="padding: 22px 24px; border: 2px dashed #9E2B25; background: #FFFEFA; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #9E2B25">WHAT I ASKED EVERYONE</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WARM-UP</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">1</span><span>Walk me through a normal day. How do you know when it’s time to do things?</span></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">CLOCKS AND BEING ON TIME</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">2</span><span>If a friend says “come over at 7,” what time do you actually show up? Does that change with family, work, or friends?</span></li><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">3</span><span>Is being early, on time, or late rude where you grew up?</span></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">CALENDARS AND RHYTHMS</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">4</span><span>Which calendars matter in your life (Gregorian, lunar, religious, school or fiscal)?</span></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">PAST, PRESENT, FUTURE</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">5</span><span>When you picture the future, where is it? In front of you, behind you, above you?</span></li><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">6</span><span>Does time feel like a line moving forward or like a cycle that repeats? Why?</span></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">LANGUAGE AND SAYINGS</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">7</span><span>How do older people in your family talk about time differently from you?</span></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">OBJECTS</span><ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px"><span style="flex: none; font-family: 'Coustard', serif; font-weight: 900; font-size: 16px; color: #9E2B25; min-width: 16px">8</span><span>What objects help you keep track of time (a planner, a phone, prayer times, the sun, meals)?</span></li></ol></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px">
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; background: #9E2B25; color: #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Coustard', serif; font-weight: 900; font-size: 18px">1</span><h4 style="margin: 0; font-family: 'Coustard', serif; font-weight: 400; font-size: 21px; line-height: 1.25">“Time is routine”</h4></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B5745">LL · 47 years old</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li>Her day is blocked out around her routine: wake up, brush teeth, make coffee, work, eat, work again, eat again, rest.</li>
+<li>Every day feels like a never-ending cycle.</li>
+<li>She links the time to a step in her routine, so a number on the clock means a part of her day.</li>
+</ul>
+</article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; background: #9E2B25; color: #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Coustard', serif; font-weight: 900; font-size: 18px">2</span><h4 style="margin: 0; font-family: 'Coustard', serif; font-weight: 400; font-size: 21px; line-height: 1.25">“In youth, time is infinite; when you get older, you yearn for more”</h4></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B5745">EH · 56 years old</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li>“If you’re on time, you’re late” — a Chinese saying he grew up with.</li>
+<li>His family was never late to anything; Chinese culture puts heavy emphasis on responsibility and timeliness.</li>
+<li>Time feels like a line moving forward, with the past behind him.</li>
+<li>The light of day, the sun, helps him keep track of time.</li>
+</ul>
+</article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; background: #9E2B25; color: #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Coustard', serif; font-weight: 900; font-size: 18px">3</span><h4 style="margin: 0; font-family: 'Coustard', serif; font-weight: 400; font-size: 21px; line-height: 1.25">“Time is measured by the sun”</h4></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B5745">CL · 19 years old</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li>Once the sun goes down, she feels unmotivated; shorter winter days bring seasonal depression.</li>
+<li>Time is a cycle that repeats, but still moves forward at a constant rate.</li>
+<li>Sunday church is a reset: she prays over the week that passed and for what she wants to accomplish in the next.</li>
+<li>Spring and summer go fast but she remembers more; fall and winter go slower but blur together.</li>
+</ul>
+</article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; background: #9E2B25; color: #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Coustard', serif; font-weight: 900; font-size: 18px">4</span><h4 style="margin: 0; font-family: 'Coustard', serif; font-weight: 400; font-size: 21px; line-height: 1.25">“Time is an accomplishment”</h4></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B5745">JK · 19 years old</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li>She sees time as a cycle, not a line, because a line makes her sad.</li>
+<li>Every day is planned like a routine, with a weekly list of things to complete.</li>
+<li>Older family members talk about time in years and say it moves fast; she talks in days, where it moves slower.</li>
+<li>She pictures time as checkboxes, online or in a physical planner.</li>
+</ul>
+</article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; background: #9E2B25; color: #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Coustard', serif; font-weight: 900; font-size: 18px">5</span><h4 style="margin: 0; font-family: 'Coustard', serif; font-weight: 400; font-size: 21px; line-height: 1.25">“Time doesn’t wait for you”</h4></div>
+<span style="font-size: 14px; font-weight: 700; color: #6B5745">BL · 20 years old</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li>Time always feels behind her; she’s always running a little late, and work or school adds pressure.</li>
+<li>Her elders believe time won’t wait, so you keep working toward goals and milestones.</li>
+<li>Her family follows the Chinese calendar for holidays and skips the American New Year countdown.</li>
+<li>She sees time as a spiral — a cycle by hour, but linear by day — tracked by her phone and the sun.</li>
+</ul>
+</article>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 28px">Five examples of cultural time</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1.5px solid #9E2B25">
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 40px; padding: 22px 0; border-bottom: 1.5px solid #9E2B25"><span style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 28px; color: #9E2B25">i.</span><span style="font-family: 'Coustard', serif; font-size: 23px; line-height: 1.25">The shape of time: line, circle, spiral</span></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">FROM THE INTERVIEWS</span><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45"><li>#2 sees time as a line moving forward, with the past behind him.</li><li>#3 and #4 see it as a cycle. #4 chooses the cycle on purpose because a line makes her sad.</li><li>#5 combines the two into a spiral: “cycle by hour, but linear by day.”</li></ul></div></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 40px; padding: 22px 0; border-bottom: 1.5px solid #9E2B25"><span style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 28px; color: #9E2B25">ii.</span><span style="font-family: 'Coustard', serif; font-size: 23px; line-height: 1.25">Time is told by tasks, not numbers</span></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">FROM THE INTERVIEWS</span><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45"><li>#1 reads the clock as a step in her routine: a time on the clock means coffee, work or a meal.</li><li>#4 experiences time as checkboxes. A day is “done” when the list is checked off.</li></ul></div></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 40px; padding: 22px 0; border-bottom: 1.5px solid #9E2B25"><span style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 28px; color: #9E2B25">iii.</span><span style="font-family: 'Coustard', serif; font-size: 23px; line-height: 1.25">Nature’s clock: sun and seasons</span></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">FROM THE INTERVIEWS</span><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45"><li>#2, #3 and #5 all name the sun as a way they track time.</li><li>#3 loses motivation after sundown.</li><li>#3 also notices that pace and memory change by season: spring and summer feel fast but full of memories, while fall and winter feel slow and blur together.</li></ul></div></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 40px; padding: 22px 0; border-bottom: 1.5px solid #9E2B25"><span style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 28px; color: #9E2B25">iv.</span><span style="font-family: 'Coustard', serif; font-size: 23px; line-height: 1.25">Sacred and traditional calendars reset time</span></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">FROM THE INTERVIEWS</span><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45"><li>#3 treats Sunday church as a weekly reset: she reflects on the week before and sets intentions for the next.</li><li>#5’s family follows the Chinese calendar for holidays and skips the American New Year countdown.</li></ul></div></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px 40px; padding: 22px 0; border-bottom: 1.5px solid #9E2B25"><span style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 28px; color: #9E2B25">v.</span><span style="font-family: 'Coustard', serif; font-size: 23px; line-height: 1.25">Time as duty, passed down through generations</span></span><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">FROM THE INTERVIEWS</span><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45"><li>#2’s family taught him “if you’re on time, you’re late,” which ties timeliness to responsibility. He also says time feels infinite when you’re young, but you yearn for more as you get older.</li><li>#4’s elders talk about time in years while she thinks in days.</li><li>#5’s elders say “time doesn’t wait for you” and think in milestones.</li></ul></div></li>
+</ol>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 28px">From the Are.na board</h3><span style="font-size: 16px; color: #6B5745">The strongest images, grouped by theme.</span></div>
+<a href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-blanket-of-time-chloe" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; background: #1E6A44; color: #FBFAF5; text-decoration: none; font-family: 'Coustard', serif; font-size: 17px">See the full Are.na board<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; border-bottom: 1.5px solid #9E2B25; padding-bottom: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #9E2B25">THEME A</span><span style="font-family: 'Coustard', serif; font-size: 21px">The shape of time</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-game-of-the-goose.jpg" alt="A round Game of the Goose board: 63 numbered squares in red and cream spiral inward to a pond of geese at the center" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>Game of the Goose board </b>— 63 squares coil inward to the center, so a race through time is drawn as a spiral.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 4 / 5; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-spiral-tower.jpg" alt="A painting of a tall spiral of marbled disks against blue sky; on each turn the same man paints, films, rests or reads" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>A painted spiral tower</b> — the same man reappears on every turn, painting, filming, resting and reading, so one life loops upward through its routines.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 4 / 5; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-week-helix.png" alt="A line diagram of the days of the week, Sunday through Saturday, drawn as a rising helix with arrows" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>The week drawn as a helix</b> — Sunday to Saturday repeats as a circle, but each loop rises, so time cycles and moves forward.</figcaption></figure>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; border-bottom: 1.5px solid #1E6A44; padding-bottom: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #1E6A44">THEME B</span><span style="font-family: 'Coustard', serif; font-size: 21px">Time told without numbers</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; background: #FFFEFA; border: 2px solid #1E6A44; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-day-ring.jpg" alt="An illustrated ring of daily moments, a woman waking, eating, on her phone and resting, around three yellow tulips on a green ground" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>A day drawn as a ring</b> — waking, eating, scrolling and resting circle a still center, so the hours are read as moments, not numbers.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 4 / 5; background: #FFFEFA; border: 2px solid #1E6A44; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-object-clock.jpg" alt="Album art of a clock face whose hours are objects: a robot, an apple, a pink chair, alarm clocks, balloons, a sunflower, a ladybug, a wheelbarrow, a rabbit, a pony" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>Album art that swaps a clock’s numbers for objects</b> — the hours are read as things/objects, not digits.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 735 / 551; background: #FFFEFA; border: 2px solid #1E6A44; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-jumbled-clock.jpg" alt="A clock face with its numbers piled up and scattered on one side, and three hands pointing in different directions" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>A clock with jumbled numbers</b> — once the digits lose their order, the hands can’t tell you the time, and everything feels like a clump.</figcaption></figure>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px; border-bottom: 1.5px solid #9E2B25; padding-bottom: 6px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; color: #9E2B25">THEME C</span><span style="font-family: 'Coustard', serif; font-size: 21px">Calendars &amp; natural clocks</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 4 / 5; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-almanac-page.jpg" alt="A green-printed Chinese tear-off calendar page for Tuesday, January 5, 2016, with a large 5, zodiac animals, the lunar date and lists of lucky and unlucky activities" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>Chinese tear-off almanac page, January 5, 2016</b> — one sheet holds the solar date, the lunar date (廿六日) and what the day is good (宜) and bad (忌) for.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 1 / 1; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-sun-clock.jpg" alt="A 24-hour clock face shaded from dark night at the bottom through a gold sunrise line to pale daylight at the top, with a moon on one hand" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>A 24-hour sun clock</b> — the face shades from night to dawn to daylight, so the hour is read by where the sun is.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 4 / 5; background: #FFFEFA; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/arena-nautilus.jpg" alt="A nautilus shell overlaid with a diagram: Birth at the wide outer edge, Death at the tight center, with arrows marking slow time on the outer curve and fast time on the inner coil" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px; line-height: 1.4"><b>A nautilus shell mapped as a lifespan</b> — wide, slow time near birth tightens into fast time toward death, like interview #2: time feels infinite when you’re young.</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 03 IDEAS -->
+<section id="ideas" aria-labelledby="h-ideas" style="display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="03" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">03</span>
+<h2 id="h-ideas" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">Ideas</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">構想</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+<p style="margin: 0; max-width: 60ch; font-size: 18px">Five sketches, four sentences each.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px">
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #9E2B25">SKETCH 1 · SHAPE OF TIME</span><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Timeshape</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Timeshape is a calendar app that lets users choose the shape their time takes, whether it’s a straight line, repeats as a circle, or coils like a spiral. Users will be able to pick a view, and their events and tasks plot along that shape (ex: in spiral mode, each day’s hours loop into one ring that steps forward into the next day). The interface is drawn as a single continuous line in soft monochrome, with events shown as small nodes along the stroke, and you can scroll left to right to see all your events/tasks. It should feel personal and validating, like time finally fits the way the user already experiences it instead of forcing them into a rigid grid that we all know.</p></article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #9E2B25">SKETCH 2 · TIME BY TASKS</span><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Routine Dial</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Routine Dial is a clock widget that replaces numbers on a clock face with the steps of a user’s own routine, so they read the time as “coffee” or “work” instead of “8:00.” Users can build their day by dragging icons into time slots, and tapping a step as they finish it, checking it off. The dial is circular with rounded, friendly, and minimalist icons, and each completed step fills with color until the whole day forms a finished ring. It should feel grounding and satisfying, giving users a small sense of accomplishment every time they check something off/accomplish a task.</p></article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #9E2B25">SKETCH 3 · NATURE’S CLOCK</span><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Daylight</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Daylight is a planner that organizes the day around the real movement of the sun instead of the hours on a clock. It takes local sunrise and sunset times, suggests scheduling high-energy tasks during daylight, and encourages users to wind down after dusk, adjusting as the seasons change. The background gradient will shift in real time from warm gold to dusky blue to deep navy, so winter days look shorter and summer days look longer. It should feel gentle and forgiving, especially in darker months, reminding users that slowing down when the sun sets is natural, not a failure.</p></article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #9E2B25">SKETCH 4 · TRADITIONAL CALENDARS</span><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Layers</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Layers is a calendar that stacks multiple calendars on top of each other, so users can see standard dates alongside the traditional and religious rhythms that also mark their year. Users can turn on layers like the lunar calendar or a weekly day of rest, then set their own reset moments, such as Sunday (when people attend church) or Lunar New Year, when the app prompts them to reflect on the past cycle and set intentions for the next. Each layer is a translucent sheet in its own color, and reset days glow softly where the layers overlap. It should feel reflective and meaningful, like a fresh start rooted in the user’s own traditions and not just a generic countdown.</p></article>
+<article style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.14em; color: #9E2B25">SKETCH 5 · TIME PASSED DOWN</span><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Generations</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Generations is a shared family timeline that shows how different generations experience the same time, with younger members living in days and elders thinking in years. Users can zoom from days to years to decades, and elders can pin milestones and family sayings like “time doesn’t wait for you” onto the timeline for younger members to find. The timeline scrolls horizontally with a warm, paper-like texture, and family quotes appear in a handwritten-style typeface. It should feel connected and motivating rather than pressuring, turning inherited expectations about time into encouragement from the people who came before.</p></article>
+</div>
+<div class="riso" style="position: relative; overflow: hidden; background: #9E2B25; color: #FBFAF5; padding: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(#FBFAF5 1.7px, transparent 2.1px); background-size: 8px 8px; opacity: 0.22; -webkit-mask-image: linear-gradient(to left, black 0%, transparent 45%); mask-image: linear-gradient(to left, black 0%, transparent 45%)"></div>
+<span lang="zh-Hant" aria-hidden="true" style="position: relative; flex: none; width: 96px; height: 96px; border: 3px solid #FBFAF5; display: inline-flex; align-items: center; justify-content: center; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 56px; transform: rotate(-4deg)">選</span>
+<div style="position: relative; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em">WHAT I CHOSE · SKETCHES 1 + 5</span>
+<h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 30px; line-height: 1.2">Timeshape + Generations = Taking Turns 輪流</h3>
+<p style="margin: 0; font-size: 18px; max-width: 70ch">Professor Mohammad suggested combining the shape of time from Timeshape with the family timeline from Generations. Interview #5 already lived that way: a spiral that cycles by hour but moves forward by day, marked by the Chinese calendar and by her elders’ sayings. Taking Turns puts the whole family on one spiral, so each generation’s loops sit side by side and the traditions they share come back around every year.</p>
+</div>
+</div>
+</section>
+
+<!-- 04 PROCESS -->
+<section id="process" aria-labelledby="h-process" style="display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="04" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">04</span>
+<h2 id="h-process" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">Process</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">過程</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+<p style="margin: 0; max-width: 60ch; font-size: 18px">I wrote detailed design briefs, naming the users, the interactions, the mood and visual references like Chinese almanac prints and the Game of the Goose board. The four versions below are the big turning points, but between them were dozens of smaller prompts fixing details: a calendar page that lost its design when torn off, names that took up too much space, spacing, colors and type I didn’t quite like.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0">
+<li style="display: flex; flex-wrap: wrap; gap: 20px 32px; padding: 28px 0; border-top: 1.5px solid #9E2B25">
+<div style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 40px; line-height: 1; color: #9E2B25">v1</span><span style="font-family: 'Coustard', serif; font-size: 17px; color: #33261D">“Spiral”</span></div>
+<div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #9E2B25">THE PROMPT</span>
+<blockquote style="margin: 0; padding: 18px 22px; background: #F6DE9F; border: 2px dashed #9E2B25; font-family: 'Archivo Narrow', sans-serif; font-size: 17px; line-height: 1.55">“Spiral is a shared family timeline app that shows time as a spiral, where each loop holds the everyday cycles of a younger family member’s life and each turn carries the whole family forward through the years. Family members zoom between scales of time, from the days younger users live in to the years and decades elders think in, while elders pin milestones and sayings onto the spiral and recurring traditions like Lunar New Year come back at the same point on every loop. The spiral is drawn as one continuous line on a warm, paper-like background, with each family member’s path in a different soft color and pinned sayings shown in a handwritten-style typeface. Take inspiration from Chinese Almanac designs. It should feel connected and reassuring, so that time moving forward feels like something the family moves through together rather than something that leaves anyone behind.”</blockquote>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CAME OUT</span><p style="margin: 2px 0 0; font-size: 16px">Four phone screens in red almanac ink: the family spiral with Days / Months / Years / Decades scales and a Lunar New Year countdown, a single-day view, an almanac page for Lunar New Year 2027 with a row of zodiac years, and a flow for pinning a saying with a family seal.</p></div>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CHANGED NEXT</span><p style="margin: 2px 0 0; font-size: 16px">I wasn’t satisfied with how my idea translated into a mobile app, so I decided to move from phone screens to a desktop interface. From there, I was able to decrease the number of screens, add the zooming animations I was picturing (out to the future, in to the past, with the current year as the outer ring), and attach almanac pages and the Game of the Goose board as visual references.</p></div>
+</div>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v1-home-years.png" alt="Phone screen: Our Spiral home in Years view, a red concentric spiral centered on 2026, a pinned saying from Nai Nai and a Lunar New Year countdown" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Home · Years</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v1-meis-weeks.png" alt="Phone screen: Days view for Sunday, November 15, with Mei&#39;s loop of activities and Nai Nai&#39;s loop around Sunday dinner" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Mei’s weeks</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v1-lunar-new-year.png" alt="Phone screen: almanac page for Saturday, February 6, 2027, Lunar New Year, with a row of zodiac years and family memories" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Lunar New Year</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v1-elder-stamps-saying.png" alt="Phone screen: Pin a Saying flow where Nai Nai writes a saying and places it on the spiral for Mei&#39;s first week of college" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Elder stamps a saying</strong></figcaption></figure></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 20px 32px; padding: 28px 0; border-top: 1.5px solid #9E2B25">
+<div style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 40px; line-height: 1; color: #9E2B25">v2</span><span style="font-family: 'Coustard', serif; font-size: 17px; color: #33261D">Desktop spiral</span></div>
+<div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #9E2B25">THE PROMPT</span>
+<blockquote style="margin: 0; padding: 18px 22px; background: #F6DE9F; border: 2px dashed #9E2B25; font-family: 'Archivo Narrow', sans-serif; font-size: 17px; line-height: 1.55">“Create an interface built for desktop that is a shared family timeline which shows time as a spiral, where each loop holds the everyday cycles of a younger family member’s life and each turn carries the whole family forward through the years. Family members zoom between scales of time, from the days younger users live in to the years and decades elders think in, while elders pin milestones and sayings onto the spiral and recurring traditions like Lunar New Year come back at the same point on every loop. It should feel connected and reassuring, so that time moving forward feels like something the family moves through together rather than something that leaves anyone behind. I want its look to be inspired by Chinese almanac prints, and for the spiral I want it to look similar to the spiral calendar on the right. Users should be able to zoom in and out of the spiral with the most recent year as the outermost ring you see by default. You can zoom out to see the future and zoom in to see the past. The font should feel handwritten and familiar. Use the images attached as inspiration for the overall aesthetic of the interface.”</blockquote>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CAME OUT</span><p style="margin: 2px 0 0; font-size: 16px">Two desktop boards on warm, paper-like ground. The Huang Family Spiral puts the green zodiac spiral at the center with Days / Years / Decades scales and zoom controls, the family and recurring traditions on the left, a tear-off calendar and pinning tools on the right, and an “On the fridge this week” sticky-note wall below. Mei’s Corner is a private page of sticky notes, to-dos and sealed letters that open on future dates.</p></div>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CHANGED NEXT</span><p style="margin: 2px 0 0; font-size: 16px">I felt like the overall design was still a little plain, so I asked for a new aesthetic: a starker, pulpy white background with risograph-style headline type and numbers, keeping the palette and flower ornaments. I also received feedback that the extra page and functions made the interface messy, so I decided to simplify it into an experience that tells a story rather than something fully functional. I narrowed to the top half of the screen (spiral, calendar, family list), dropped the fridge, the personal page and the pin tools, and asked for several static frames to choose from for the new aesthetic.</p></div>
+</div>
+<figure style="flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 10px"><img loading="lazy" decoding="async" src="assets/v2-references.jpg" alt="Three reference images: a red 2014 Chinese tear-off calendar page for the 25th, a green 2016 almanac page for the 5th, and a round Game of the Goose spiral board" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>References attached to the prompt</strong> — two Chinese almanac pages and the Game of the Goose spiral board.</figcaption></figure>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 10px"><img loading="lazy" decoding="async" src="assets/v2-family-spiral-desktop.jpg" alt="v2 Family Spiral desktop board: The Huang Family Spiral header, family list and traditions on the left, a green zodiac spiral with zoom controls in the center, a tear-off calendar and pin tools on the right, and sticky notes on the fridge below" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Family Spiral · desktop</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 10px"><img loading="lazy" decoding="async" src="assets/v2-meis-corner.jpg" alt="v2 Mei&#39;s Corner private page: a timeline of when letters open, a board of sticky notes and to-dos, and a list of sealed letters from family members" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Mei’s Corner · private page</strong></figcaption></figure></div>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 20px 32px; padding: 28px 0; border-top: 1.5px solid #9E2B25">
+<div style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 40px; line-height: 1; color: #9E2B25">v3</span><span style="font-family: 'Coustard', serif; font-size: 17px; color: #33261D">Riso almanac</span></div>
+<div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #9E2B25">THE PROMPT</span>
+<blockquote style="margin: 0; padding: 18px 22px; background: #F6DE9F; border: 2px dashed #9E2B25; font-family: 'Archivo Narrow', sans-serif; font-size: 17px; line-height: 1.55">“Okay, let’s try a different aesthetic. Give me some static frames (don’t change the family spiral desktop interaction) of the top half of the screen (the spiral, calendar, whose year fills the loops). Get rid of the on the fridge this week, the personal page, the pin to this moment. I want the background to be more stark pulpy white, and for the big texts/numbers to kind of have a risograph feel. Follow the aesthetic of the image attached. Give me different iterations so that I can choose the one I like best and we can rebuild from there. Keep the current color palette and flower ornaments.”</blockquote>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CAME OUT</span><p style="margin: 2px 0 0; font-size: 16px">Four static frames of the top half of the screen on stark pulpy white, each with riso-printed headline type and numbers: a green almanac, a red ledger, the red ledger with halftone dots, and a halftone poster.</p></div>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CHANGED NEXT</span><p style="margin: 2px 0 0; font-size: 16px">After looking at my options, I decided on Riso B, but I liked how the bottom of the calendar on the right-hand side looked in Riso C, so I combined the two into Riso B2. Once I decided I still liked this frame best, I asked Claude to turn it into a working interface and also fixed the design of the spiral. Then, I worked on the user experience by making the spiral’s scrolling animation run faster and smoother. However, I still felt that the interface was too busy and might be overwhelming to look at with the extra details I added to the spiral. So, I decided to get rid of the left column completely and made the family members a smaller key at the top. I want users to focus more of their attention on the spiral itself and experience time in a novel way.</p></div>
+</div>
+<div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v3-riso-a.jpg" alt="Riso frame A: green-bordered almanac with a family list on the left, the zodiac spiral in the center and a tear-off calendar for November 18" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Riso A · Green almanac</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v3-riso-b.jpg" alt="Riso frame B: red header band, family members as red-outlined tiles, a red spiral and a red-bordered tear-off calendar" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Riso B · Red ledger</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 3px solid #1E6A44; padding: 8px"><img loading="lazy" decoding="async" src="assets/v3-riso-b2.jpg" alt="Riso frame B2: the red ledger layout with pink halftone dots behind the spiral, tiles and calendar" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Riso B2 · Red ledger with halftones</strong> <strong style="color: #1E6A44">· chosen</strong></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="background: #FFFEFA; border: 2px solid #9E2B25; padding: 8px"><img loading="lazy" decoding="async" src="assets/v3-riso-c.jpg" alt="Riso frame C: dotted halftone header, a ruled family list with zodiac seals, a green spiral and a green calendar page" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong>Riso C · Halftone poster</strong></figcaption></figure></div>
+<figure style="flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px"><div style="width: 100%; max-width: 900px; background: #FFFEFA; border: 3px solid #1E6A44; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/v3-riso-b2-interactive.jpg" alt="Riso B2 rebuilt as an interactive board: Mei&#39;s story and family age tiles on the left, the Days spiral with a color key and travel bar in the center, and the tear-off calendar for Wednesday the 18th with pinned notes on the right" style="display: block; width: 100%; height: auto"></div><figcaption style="width: 100%; max-width: 900px; font-size: 14px"><strong>Riso B2, rebuilt as an interactive board</strong> <strong style="color: #1E6A44">· the version v4 builds on</strong></figcaption></figure>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 20px 32px; padding: 28px 0; border-top: 1.5px solid #9E2B25">
+<div style="flex: 0 0 120px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Coustard', serif; font-weight: 900; font-size: 40px; line-height: 1; color: #9E2B25">v4</span><span style="font-family: 'Coustard', serif; font-size: 17px; color: #33261D">Riso B2, focused</span></div>
+<div style="flex: 999 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #9E2B25">THE PROMPT</span>
+<blockquote style="margin: 0; padding: 18px 22px; background: #F6DE9F; border: 2px dashed #9E2B25; font-family: 'Archivo Narrow', sans-serif; font-size: 17px; line-height: 1.55">“Let’s make another iteration and just focus on these elements, so just cut out the entire left side and maybe find a smaller, more minimalistic way to list everyone’s names. Also, make sure that on the right side, when the calendar page gets ripped off, the design stays the same. Right now it just cuts to a page with only the number.”</blockquote>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CAME OUT</span><p style="margin: 2px 0 0; font-size: 16px">The left panel is gone. The family now sits in one slim “Seen by” row of name chips above the spiral, with a color key for festivals, pins, traditions and days still ahead. The tear-off calendar keeps its full design on every page, and a “Travel through the turns” bar under the spiral moves earlier, ahead, or back to now.</p></div>
+<div><span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: #1E6A44">WHAT CHANGED NEXT</span><p style="margin: 2px 0 0; font-size: 16px">I was pretty happy with these results, so I just worked on fixing up some of the small details, like the placement of the flowers, the point size of the numbers on the calendar, and streamlining the spiral animation. These changes were small on their own, but together they made the spiral feel calmer and easier to explore.</p></div>
+</div>
+<figure style="flex: 1 1 100%; margin: 0; display: flex; justify-content: center"><div style="width: 100%; max-width: 820px; background: #FFFEFA; border: 2px solid #9E2B25; padding: 10px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/v4-riso-b2-focused.jpg" alt="v4 screen: red riso header for November 2026, Days view of the spiral with a Seen by row of family name chips, a tear-off calendar page for Monday the 30th, and a travel bar under the spiral" style="display: block; width: 100%; height: auto"></div></figure>
+</li>
+</ol>
+</section>
+
+<!-- 05 THE APP -->
+<section id="app" aria-labelledby="h-app" style="display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="05" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">05</span>
+<h2 id="h-app" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">The app</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">介面</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<video src="assets/taking-turns-complete-flow.mp4" poster="assets/taking-turns-recording-poster.jpg" controls preload="metadata" playsinline aria-label="Screen recording of one complete flow through Taking Turns" style="display: block; width: 100%; aspect-ratio: 1280 / 832; height: auto; background: #33261D; border: 2px solid #9E2B25; box-sizing: border-box"></video>
+<span style="font-size: 15px; color: #6B5745">Starting on today in the Days view, I scroll through the turns ahead as the calendar page flips to each day, switch to the Years and Decades views, look at the spiral through different family members in the “Seen by” row, and use the travel bar to come back to now.</span>
+<a href="https://des112-f26.github.io/taking-turns/" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; margin-top: 6px; background: #9E2B25; color: #FBFAF5; text-decoration: none; font-family: 'Coustard', serif; font-size: 18px; border: 2px solid #9E2B25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>Open the live demo</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; border-bottom: 1.5px solid #9E2B25; padding-bottom: 10px"><h3 style="margin: 0; flex: 0 0 260px; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Icon explorations</h3><span style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #6B5745">I chose the red seal with 輪流 in a side column because it looks like the carved name seals families stamp with, and it holds both halves of the name: the beaded spiral for “taking turns” and the characters for 輪流.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-final-spiral-column.jpg" alt="Final icon: a red-line seal with a beaded spiral and 輪流 in a side column" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #1E6A44; box-sizing: border-box"><figcaption style="font-size: 14px"><strong style="color: #1E6A44">Final</strong> · Spiral + 輪流 column</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-spiral-only.jpg" alt="Icon: a red seal stamp with a beaded spiral inside a square frame" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #9E2B25; box-sizing: border-box"><figcaption style="font-size: 14px">Spiral only</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-almanac-page.jpg" alt="Icon: a tear-off calendar page with a red zodiac spiral wheel on a green ground" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #9E2B25; box-sizing: border-box"><figcaption style="font-size: 14px">Almanac page</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-carved-seal.jpg" alt="Icon: a cream spiral carved into a red square seal with a gold dot at its end" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #9E2B25; box-sizing: border-box"><figcaption style="font-size: 14px">Carved seal</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-sun-and-moon.jpg" alt="Icon: a red seal with sun and moon characters in a side column beside a beaded spiral" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #9E2B25; box-sizing: border-box"><figcaption style="font-size: 14px">Sun and moon column</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img loading="lazy" decoding="async" src="assets/icon-family-beads.jpg" alt="Icon: a red dotted spiral line with red, brown and green beads for each family member and a gold today marker" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 22%; display: block; border: 2px solid #9E2B25; box-sizing: border-box"><figcaption style="font-size: 14px">Family beads</figcaption></figure>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; border-bottom: 1.5px solid #9E2B25; padding-bottom: 10px"><h3 style="margin: 0; flex: 0 0 260px; font-family: 'Coustard', serif; font-size: 24px; line-height: 1.2">Wordmark explorations</h3><span style="flex: 1 1 320px; min-width: 0; font-size: 15px; color: #6B5745">I chose the turning i because the small spiral in place of the dot puts the whole idea into one letter, and the riso print texture matches the almanac look of the interface.</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #FFFEFA; border: 2px solid #1E6A44; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box"><img loading="lazy" decoding="async" src="assets/wordmark-turning-i-riso.svg" alt="Final wordmark: Taking Turns 輪流, the dot of the i drawn as a spiral" style="display: block; width: 100%; height: auto"></div><figcaption style="font-size: 14px"><strong style="color: #1E6A44">Final</strong> · The turning i, riso</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #F9F8F3; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; overflow: hidden"><img loading="lazy" decoding="async" src="assets/wordmark-turning-i.jpg" alt="Wordmark: lowercase taking turns in a heavy red serif with a soft green offset shadow, the dot of the i drawn as a small spiral, and a red 輪流 tab" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px">The turning i</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #F9F8F3; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; overflow: hidden"><img loading="lazy" decoding="async" src="assets/wordmark-time-felt.jpg" alt="Wordmark: Taking set in a light, widely spaced serif and Turns in a heavy serif with a red 輪流 tab, over a tick-mark ruler from Leo, 12 to Agong, 80" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px">Time felt</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #F9F8F3; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; overflow: hidden"><img loading="lazy" decoding="async" src="assets/wordmark-ring.jpg" alt="Wordmark: Taking Turns repeated around a red ring with green dots, circling a beaded spiral" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px">Ring</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #F9F8F3; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; overflow: hidden"><img loading="lazy" decoding="async" src="assets/wordmark-turn-it-around.jpg" alt="Wordmark: TAKING in tall condensed red letters above a line, with TURNS flipped upside down below it" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px">Turn it around</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="aspect-ratio: 16 / 7; background: #F9F8F3; border: 2px solid #9E2B25; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; overflow: hidden"><img loading="lazy" decoding="async" src="assets/wordmark-across-and-down.jpg" alt="Wordmark: TAKING spelled across a row of tiles and TURNS down the first column like a crossword, sharing the T, with a red 輪流 seal in the corner" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><figcaption style="font-size: 14px">Across and down</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 06 REFLECTION -->
+<section id="reflection" aria-labelledby="h-reflection" style="display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px">
+<div>
+<div style="border-top: 3px solid #9E2B25; border-bottom: 1px solid #9E2B25; height: 3px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0 12px">
+<span class="mis" data-t="06" style="font-family: 'Coustard', serif; font-weight: 900; font-size: 56px; line-height: 1; color: #9E2B25">06</span>
+<h2 id="h-reflection" style="margin: 0; font-family: 'Coustard', serif; font-weight: 900; font-size: 44px; line-height: 1.1">Reflection</h2>
+<span lang="zh-Hant" style="margin-left: auto; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 34px; letter-spacing: 0.15em; color: #1E6A44">反思</span>
+</div>
+<div style="border-top: 1px solid #9E2B25"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
+<div style="background: #DCEBDD; padding: 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 22px; color: #1E6A44">What worked</h3><p style="margin: 0; font-size: 16px">I believe that grounding a lot of my decisions in my interviews kept the project focused. The spiral came straight from BL’s “cycle by hour, but linear by day,” and the Days / Years / Decades scales came from hearing elders talk in years while younger people talk in days. Also, trying different layouts and riso directions, instead of committing to the first version, led to a much stronger visual identity and allowed me to fully explore my ideas.</p></div>
+<div style="background: #FBEDE8; padding: 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 22px; color: #9E2B25">What didn’t</h3><p style="margin: 0; font-size: 16px">My first versions tried to do too much and definitely didn’t work with the vision I had in my head. The phone screens didn’t fit the idea, and the desktop version’s extra pages and tools (the fridge, Mei’s Corner, pinning) made it feel cluttered and pulled attention away from the spiral. I also spent a lot of time on small visual fixes that could have been settled earlier if I’d narrowed the scope sooner.</p></div>
+<div style="background: #F6DE9F; padding: 22px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 22px; color: #33261D">What I’d do next</h3><p style="margin: 0; font-size: 16px">For my next steps, I’d test the spiral with real families, especially grandparents and grandkids together, to see whether they read it the way I intended. I’d also bring back pinning sayings and milestones in a simpler form, since it was one of the most meaningful ideas from my research, and explore a version that works on phones for family members who don’t use a computer. Lastly, I would likely work to expand the spiral and make it more “infinite,” as it currently only goes up to 2030.</p></div>
+<div style="background: #FFFEFA; border: 2px solid #33261D; padding: 20px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Coustard', serif; font-size: 22px; color: #33261D">How I used AI</h3><p style="margin: 0; font-size: 16px">I used Claude to turn my written design briefs into working interfaces and to generate visual directions I could compare. The research, interviews, concept, references and design decisions were done by me, and I chose which direction to pursue, what to cut, and what to refine. AI made it faster to try ideas and create multiple iterations in order to try out different concepts, but the judgment about what felt right for the story stayed with me.</p></div>
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="riso" style="position: relative; overflow: hidden; background: #9E2B25; color: #FBFAF5">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(#FBFAF5 1.7px, transparent 2.1px); background-size: 8px 8px; opacity: 0.2; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 100%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 48px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+<span lang="zh-Hant" style="font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 48px; letter-spacing: 0.2em; line-height: 1">輪流</span>
+<span style="font-family: 'Coustard', serif; font-size: 18px; letter-spacing: 0.14em">TAKING TURNS</span>
+<p style="margin: 0; font-size: 16px; max-width: 40ch">Designed and built by Chloe Huang for DES 112: UX/UI with Professor Omar Mohammad, UC Davis, Fall 2026.</p>
+</div>
+<div style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em">LINKS</span>
+<a href="https://des112-f26.github.io/taking-turns/" target="_blank" rel="noopener" style="color: #FBFAF5; font-family: 'Coustard', serif; font-size: 17px; min-height: 32px">Live demo ↗</a>
+<a href="https://github.com/des112-f26/taking-turns" target="_blank" rel="noopener" style="color: #FBFAF5; font-family: 'Coustard', serif; font-size: 17px; min-height: 32px">GitHub repo ↗</a>
+<a href="https://www.are.na/ui-ux-uc-davis-v4s7pns60my/the-blanket-of-time-chloe" target="_blank" rel="noopener" style="color: #FBFAF5; font-family: 'Coustard', serif; font-size: 17px; min-height: 32px">Are.na board ↗</a>
+</div>
+</div>
+<div style="position: relative; border-top: 1px solid #FBFAF5; max-width: 1240px; margin: 0 auto; padding: 14px 24px 24px; font-size: 13px">© 2026 Chloe Huang</div>
+</footer>
+
+
+</div>
+</body>
+</html>
